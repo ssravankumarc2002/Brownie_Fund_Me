@@ -1,0 +1,25 @@
+dependencies:
+  # - <organization/repo@version>
+  - smartcontractkit/chainlink-brownie-contracts@1.3.0
+compiler:
+  solc:
+    remappings:
+      - '@chainlink=smartcontractkit/chainlink-brownie-contracts@1.3.0'
+
+dotenv: .env
+networks:
+  development:
+    verify: False
+  sepolia:
+    eth_usd_price_feed: '0x694AA1769357215DE4FAC081bf1f309aDC325306'
+    verify: True
+  ganache-local:
+    verify: False
+  mainnet-fork-dev:
+    eth_usd_price_feed: '0x5147eA642CAEF7BD9c1265AadcA78f997AbB9649'
+    verify: False
+  mainnet-fork-dev2:
+    eth_usd_price_feed: '0x5147eA642CAEF7BD9c1265AadcA78f997AbB9649'
+    verify: False
+wallets:
+  from_key: ${PRIVATE_KEY}
